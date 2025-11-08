@@ -1,12 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
-import { getCountries } from "../services/api.ts";
+import { getCountries, getPublicHolidays } from "../services/api.ts";
 import { useState } from "react";
 
 export default function PublicHolidays() {
   const [selectedCountry, setSelectedCountry] = useState<string>("BG");
+
   const { data: countries, isLoading: areCountriesLoading } = useQuery({
     queryKey: ["countries"],
     queryFn: getCountries,
+  });
+
+  const { data: publicHolidays } = useQuery({
+    queryKey: ["holidays", selectedCountry],
+    queryFn: () => getPublicHolidays(selectedCountry),
   });
 
   return (

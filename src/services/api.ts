@@ -1,4 +1,17 @@
-export const getCountries = async () => {
+type CountriesResponse = [
+  {
+    isoCode: string;
+    name: [
+      {
+        language: string;
+        text: string;
+      }
+    ];
+    officialLanguages: string[];
+  }
+];
+
+export const getCountries = async (): Promise<CountriesResponse> => {
   const res = await fetch(
     `https://openholidaysapi.org/Countries?languageIsoCode=EN`
   );

@@ -30,6 +30,14 @@ export default function PublicHolidays() {
           </option>
         ))}
       </select>
+
+      <ul>
+        {publicHolidays?.map((holiday) => (
+          <li key={holiday.id}>
+            {holiday.startDate} - {holiday.name[0].text}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
